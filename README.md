@@ -8,6 +8,7 @@ handlers and prospero-go's resolvers are `Mog`s.
 | --- | --- | --- |
 | `mog` | `Mog` | the type, its instances, `throw @"label"`, `catch @"label"`, `runMog`, `liftIO` |
 | `mog-slog` | `Mog.Slog` | `logInfo`, `logDebug`, `logWarn`, `logError` with the logger from the context and the trace ids added, and `withLogFields` |
+| `mog-layer` | `Mog.Layer` | layers as ZIO's ZLayer: `layer`, `scopedLayer`, `wireLayers` (built in the order their needs ask for, each once; a missing or doubly provided capability is a compile error), `runLayers` (releases last first, however the program ends) |
 
 ```purescript
 findUser :: forall r err. UserId -> Mog { users :: UserRepository, logger :: Logger, goContext :: Ref Context | r } (userNotFound :: UserId | err) User
@@ -30,3 +31,18 @@ sets it for its block, and `Mog.Slog` puts its trace and span ids on every line.
 ```bash
 ./test.sh      # IRIS=<googoo> IRIS_GO=<iris-go checkout>
 ```
+
+## Layers
+
+```purescript
+databaseLayer :: MogLayer (config :: Config, logger :: Logger, goContext :: Ref Context) () (database :: Database)
+databaseLayer = scopedLayer openDatabase \{ database } -> do
+  SQL.close database >>= orThrow # liftIO
+  logInfo "database closed" {}
+
+main = launchIO_ do
+  outcome <- runLayers (wireLayers { config: configLayer, goContext: backgroundContextLayer, logging: loggingLayer, database: databaseLayer }) serve
+  ...
+```
+
+A test swaps a layer with a record update: `wireLayers (layers { database = inMemoryDatabase })`.

@@ -15,6 +15,7 @@ package:
       - go-spec
       - mog
       - mog-slog
+      - mog-layer
       - now
       - parallel
       - refs

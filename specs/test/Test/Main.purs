@@ -23,11 +23,13 @@ import Test.Spec (describe, it)
 import Test.Spec.Assertions (shouldEqual, shouldSatisfy)
 import Test.Spec.Reporter (consoleReporter)
 import Test.Spec.Runner.Go (runSpecAndExitProcess)
+import Test.LayerSpec as LayerSpec
 
 type Context' = { logger :: Logger, goContext :: Ref Context, greeting :: String }
 
 main :: Effect Unit
 main = runSpecAndExitProcess [ consoleReporter ] do
+  LayerSpec.spec
   describe "Mog" do
     it "reads its capabilities from the context" do
       result <- running (ask <#> _.greeting)

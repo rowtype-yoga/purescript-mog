@@ -22,6 +22,30 @@
           "dependencies": []
         }
       },
+      "mog-layer": {
+        "path": "packages/mog-layer",
+        "core": {
+          "dependencies": [
+            "arrays",
+            "effect",
+            "either",
+            "exceptions",
+            "foldable-traversable",
+            "go-io",
+            "maybe",
+            "mog",
+            "prelude",
+            "record",
+            "record-studio",
+            "refs",
+            "typelevel-prelude",
+            "variant"
+          ]
+        },
+        "test": {
+          "dependencies": []
+        }
+      },
       "mog-slog": {
         "path": "packages/mog-slog",
         "core": {
@@ -55,6 +79,7 @@
             "go-slog",
             "go-spec",
             "mog",
+            "mog-layer",
             "mog-slog",
             "now",
             "parallel",

@@ -1,0 +1,18 @@
+package:
+  name: mog-layer
+  description: Layers for Mog, as ZIO's ZLayer — wired from a record by their needs, built once, released last first
+  dependencies:
+    - arrays
+    - effect
+    - either
+    - exceptions
+    - foldable-traversable
+    - go-io
+    - maybe
+    - mog
+    - prelude
+    - record
+    - record-studio
+    - refs
+    - typelevel-prelude
+    - variant
