@@ -1,4 +1,4 @@
 workspace:
   packageSet:
-    url: https://raw.githubusercontent.com/rowtype-yoga/purescript-go-package-sets/7e986e5e1d732b97d23abba975f47c5b955a238a/packages.json
+    url: https://raw.githubusercontent.com/rowtype-yoga/purescript-go-package-sets/go-0.1.19-20261211/packages.json
   extraPackages: {}

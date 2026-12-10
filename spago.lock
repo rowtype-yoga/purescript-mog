@@ -91,7 +91,7 @@
     },
     "package_set": {
       "address": {
-        "url": "https://raw.githubusercontent.com/rowtype-yoga/purescript-go-package-sets/7e986e5e1d732b97d23abba975f47c5b955a238a/packages.json"
+        "url": "https://raw.githubusercontent.com/rowtype-yoga/purescript-go-package-sets/go-0.1.19-20261211/packages.json"
       },
       "compiler": ">=0.15.15 <0.16.0",
       "content": {
@@ -752,14 +752,14 @@
             "type-equality",
             "variant",
             "yoga-connect",
-            "yoga-http-mog",
+            "yoga-go-http-om",
             "yoga-protobuf",
             "yoga-strom-io"
           ]
         },
         "yoga-format": "1.0.0",
-        "yoga-http-mog": {
-          "git": "https://github.com/rowtype-yoga/purescript-yoga-http-mog.git",
+        "yoga-go-http-om": {
+          "git": "https://github.com/rowtype-yoga/purescript-yoga-go-http-om.git",
           "ref": "v0.4.1",
           "dependencies": [
             "aff",
@@ -929,7 +929,7 @@
             "prelude",
             "transformers",
             "variant",
-            "yoga-http-mog",
+            "yoga-go-http-om",
             "yoga-json",
             "yoga-postgres",
             "yoga-postgres-io",
@@ -1002,7 +1002,7 @@
             "transformers",
             "tuples",
             "variant",
-            "yoga-http-mog"
+            "yoga-go-http-om"
           ]
         },
         "yoga-tree": "1.0.0"
