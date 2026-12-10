@@ -752,14 +752,14 @@
             "type-equality",
             "variant",
             "yoga-connect",
-            "yoga-go-http-om",
+            "yoga-http-mog",
             "yoga-protobuf",
             "yoga-strom-io"
           ]
         },
         "yoga-format": "1.0.0",
-        "yoga-go-http-om": {
-          "git": "https://github.com/rowtype-yoga/purescript-yoga-go-http-om.git",
+        "yoga-http-mog": {
+          "git": "https://github.com/rowtype-yoga/purescript-yoga-http-mog.git",
           "ref": "v0.4.1",
           "dependencies": [
             "aff",
@@ -929,7 +929,7 @@
             "prelude",
             "transformers",
             "variant",
-            "yoga-go-http-om",
+            "yoga-http-mog",
             "yoga-json",
             "yoga-postgres",
             "yoga-postgres-io",
@@ -1002,7 +1002,7 @@
             "transformers",
             "tuples",
             "variant",
-            "yoga-go-http-om"
+            "yoga-http-mog"
           ]
         },
         "yoga-tree": "1.0.0"

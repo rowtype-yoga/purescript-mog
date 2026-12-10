@@ -1,7 +1,7 @@
 # Mog
 
 Om on Go. A `Mog ctx err a` reads its capabilities from a context record, fails with named errors
-in a variant, and runs as Go's `IO`, so its parallel parts run on goroutines. yoga-go-http-om's
+in a variant, and runs as Go's `IO`, so its parallel parts run on goroutines. yoga-http-mog's
 handlers and prospero-go's resolvers are `Mog`s.
 
 | Package | Module | What it is |
