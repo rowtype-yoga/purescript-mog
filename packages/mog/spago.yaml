@@ -1,0 +1,15 @@
+package:
+  name: mog
+  description: Om on Go — reads its capabilities from a context, fails with named errors, runs as Go's IO
+  dependencies:
+    - effect
+    - either
+    - exceptions
+    - go-io
+    - go-otel
+    - parallel
+    - prelude
+    - refs
+    - tailrec
+    - transformers
+    - variant

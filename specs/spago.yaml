@@ -1,0 +1,21 @@
+package:
+  name: mog-specs
+  dependencies:
+    - prelude
+  test:
+    main: Test.Main
+    dependencies:
+      - aff
+      - datetime
+      - effect
+      - either
+      - go-io
+      - go-otel
+      - go-slog
+      - go-spec
+      - mog
+      - mog-slog
+      - now
+      - parallel
+      - refs
+      - spec

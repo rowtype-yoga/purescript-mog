@@ -1,0 +1,9 @@
+package:
+  name: mog-slog
+  description: Structured slog logging in Mog, logger from the context, trace ids on every line
+  dependencies:
+    - go-otel
+    - go-slog
+    - mog
+    - prelude
+    - transformers
