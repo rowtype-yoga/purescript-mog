@@ -1,0 +1,19 @@
+package:
+  name: mog-prelude
+  description: "One import for a Mog service module: Prelude, Mog, its error handlers, logging, layers, tracing and metrics"
+  dependencies:
+    - effect
+    - either
+    - foldable-traversable
+    - go-io
+    - go-otel
+    - go-slog
+    - maybe
+    - mog
+    - mog-layer
+    - mog-slog
+    - newtype
+    - prelude
+    - refs
+    - tuples
+    - typelevel-prelude

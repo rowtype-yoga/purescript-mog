@@ -16,6 +16,7 @@ module Mog.Slog
   , logWarn
   , logError
   , withLogFields
+  , LOGGER
   ) where
 
 import Prelude
@@ -26,24 +27,28 @@ import Go.Log.Slog as Slog
 import Go.OTel.Slog (withCurrentTrace)
 import Go.OTel.Trace (class HasGoContext)
 import Mog (Mog)
+import Type.Row (type (+))
 
-logDebug :: forall fields r err. HasGoContext { logger :: Logger | r } => LogRecord fields => String -> { | fields } -> Mog { logger :: Logger | r } err Unit
+-- | The capability the logging helpers read: the context's slog logger.
+type LOGGER r = (logger :: Logger | r)
+
+logDebug :: forall fields r err. HasGoContext { | LOGGER + r } => LogRecord fields => String -> { | fields } -> Mog { | LOGGER + r } err Unit
 logDebug = logAt Debug
 
-logInfo :: forall fields r err. HasGoContext { logger :: Logger | r } => LogRecord fields => String -> { | fields } -> Mog { logger :: Logger | r } err Unit
+logInfo :: forall fields r err. HasGoContext { | LOGGER + r } => LogRecord fields => String -> { | fields } -> Mog { | LOGGER + r } err Unit
 logInfo = logAt Info
 
-logWarn :: forall fields r err. HasGoContext { logger :: Logger | r } => LogRecord fields => String -> { | fields } -> Mog { logger :: Logger | r } err Unit
+logWarn :: forall fields r err. HasGoContext { | LOGGER + r } => LogRecord fields => String -> { | fields } -> Mog { | LOGGER + r } err Unit
 logWarn = logAt Warn
 
-logError :: forall fields r err. HasGoContext { logger :: Logger | r } => LogRecord fields => String -> { | fields } -> Mog { logger :: Logger | r } err Unit
+logError :: forall fields r err. HasGoContext { | LOGGER + r } => LogRecord fields => String -> { | fields } -> Mog { | LOGGER + r } err Unit
 logError = logAt Error
 
 -- | Runs the action with the fields added to every line it logs.
-withLogFields :: forall fields r err a. LogRecord fields => { | fields } -> Mog { logger :: Logger | r } err a -> Mog { logger :: Logger | r } err a
+withLogFields :: forall fields r err a. LogRecord fields => { | fields } -> Mog { | LOGGER + r } err a -> Mog { | LOGGER + r } err a
 withLogFields fields = local \context -> context { logger = Slog.with fields context.logger }
 
-logAt :: forall fields r err. HasGoContext { logger :: Logger | r } => LogRecord fields => Level -> String -> { | fields } -> Mog { logger :: Logger | r } err Unit
+logAt :: forall fields r err. HasGoContext { | LOGGER + r } => LogRecord fields => Level -> String -> { | fields } -> Mog { | LOGGER + r } err Unit
 logAt level message fields = do
   { logger } <- ask
   traced <- withCurrentTrace logger

@@ -6,12 +6,12 @@
 -- | loggingLayer :: MogLayer (config :: Config) () (logger :: Logger)
 -- | loggingLayer = layer do
 -- |   { config } <- ask
--- |   logger <- Slog.newLogger (optionsFor config.logging) # liftEffect
+-- |   logger <- Slog.newLogger (optionsFor config.logging) # mog
 -- |   pure { logger }
 -- |
 -- | databaseLayer :: MogLayer (config :: Config, logger :: Logger, goContext :: Ref Context) () (database :: Database)
 -- | databaseLayer = scopedLayer openDatabase \{ database } -> do
--- |   SQL.close database # liftIO
+-- |   SQL.close database # mog
 -- |   logInfo "database closed" {}
 -- | ```
 -- |

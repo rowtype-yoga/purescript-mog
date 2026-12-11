@@ -9,6 +9,8 @@ package:
     - go-otel
     - parallel
     - prelude
+    - maybe
+    - record
     - refs
     - tailrec
     - transformers

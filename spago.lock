@@ -10,8 +10,10 @@
             "exceptions",
             "go-io",
             "go-otel",
+            "maybe",
             "parallel",
             "prelude",
+            "record",
             "refs",
             "tailrec",
             "transformers",
@@ -46,6 +48,31 @@
           "dependencies": []
         }
       },
+      "mog-prelude": {
+        "path": "packages/mog-prelude",
+        "core": {
+          "dependencies": [
+            "effect",
+            "either",
+            "foldable-traversable",
+            "go-io",
+            "go-otel",
+            "go-slog",
+            "maybe",
+            "mog",
+            "mog-layer",
+            "mog-slog",
+            "newtype",
+            "prelude",
+            "refs",
+            "tuples",
+            "typelevel-prelude"
+          ]
+        },
+        "test": {
+          "dependencies": []
+        }
+      },
       "mog-slog": {
         "path": "packages/mog-slog",
         "core": {
@@ -54,7 +81,8 @@
             "go-slog",
             "mog",
             "prelude",
-            "transformers"
+            "transformers",
+            "typelevel-prelude"
           ]
         },
         "test": {
@@ -80,6 +108,7 @@
             "go-spec",
             "mog",
             "mog-layer",
+            "mog-prelude",
             "mog-slog",
             "now",
             "parallel",

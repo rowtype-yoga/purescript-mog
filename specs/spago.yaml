@@ -16,6 +16,7 @@ package:
       - mog
       - mog-slog
       - mog-layer
+      - mog-prelude
       - now
       - parallel
       - refs

@@ -25,7 +25,7 @@ spec = describe "Mog.Layer" do
 
   it "releases what was acquired when a later layer fails, and names the failure" do
     journal <- newJournal
-    let failingServer = layer (Mog.throw @"portTaken" 8080) :: MogLayer (database :: String) (portTaken :: Int) (address :: String)
+    let failingServer = layer (Mog.throw { portTaken: 8080 }) :: MogLayer (database :: String) (portTaken :: Int) (address :: String)
     outcome <- runLayers (wireLayers { config: configLayer journal, database: databaseLayer journal, server: failingServer }) (pure unit :: Mog.Mog _ (portTaken :: Int) Unit) # toAff
     isLeft outcome `shouldEqual` true
     entries journal >>= shouldEqual [ "acquire config", "acquire database", "release database" ]
@@ -33,7 +33,7 @@ spec = describe "Mog.Layer" do
   it "releases everything when the program fails" do
     journal <- newJournal
     let layers = wireLayers { config: configLayer journal, database: databaseLayer journal, server: serverLayer journal }
-    outcome <- runLayers layers (Mog.throw @"crashed" unit :: Mog.Mog _ (crashed :: Unit) Unit) # toAff
+    outcome <- runLayers layers (Mog.throw { crashed: unit } :: Mog.Mog _ (crashed :: Unit) Unit) # toAff
     isLeft outcome `shouldEqual` true
     entries journal >>= shouldEqual [ "acquire config", "acquire database", "acquire server", "release server", "release database" ]
 
