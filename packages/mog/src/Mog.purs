@@ -65,17 +65,8 @@ import Type.Proxy (Proxy(..))
 
 -- | Om on Go: reads `ctx`, fails with one of `err` or an exception, runs as `IO`.
 newtype Mog ctx err a = Mog (ReaderT ctx (ExceptT (Variant (exception :: Error | err)) IO) a)
-
-derive newtype instance Functor (Mog ctx err)
-derive newtype instance Apply (Mog ctx err)
-derive newtype instance Applicative (Mog ctx err)
-derive newtype instance Bind (Mog ctx err)
-derive newtype instance Monad (Mog ctx err)
-derive newtype instance MonadRec (Mog ctx err)
-derive newtype instance MonadAsk ctx (Mog ctx err)
-derive newtype instance MonadReader ctx (Mog ctx err)
-derive newtype instance MonadThrow (Variant (exception :: Error | err)) (Mog ctx err)
-derive newtype instance MonadError (Variant (exception :: Error | err)) (Mog ctx err)
+  derive newtype (Functor, Apply, Applicative, Bind, Monad, MonadRec)
+  derive newtype (MonadAsk, MonadReader, MonadThrow, MonadError)
 
 instance MonadEffect (Mog ctx err) where
   liftEffect effect = liftIO (liftEffect effect)
